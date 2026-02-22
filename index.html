@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senzdy - ระบบคัดกรองพัฒนาการเด็ก</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- PAGE 1: LOGIN                                -->
+    <!-- ============================================ -->
+    <div id="page-login" class="page active">
+        <div class="login-bg">
+            <div class="login-floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="login-logo">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h1>SENZDY</h1>
+                        <p class="login-subtitle">ระบบคัดกรองพัฒนาการเด็ก</p>
+                        <p class="login-desc">Sensory Processing Assessment</p>
+                    </div>
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="loginEmail">
+                                <i class="fas fa-envelope"></i> อีเมล
+                            </label>
+                            <input type="email" id="loginEmail" placeholder="กรุณากรอกอีเมล" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i> รหัสผ่าน
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" placeholder="กรุณากรอกรหัสผ่าน" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword()">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                จดจำการเข้าสู่ระบบ
+                            </label>
+                            <a href="#" class="forgot-link" onclick="showToast('กรุณาติดต่อผู้ดูแลระบบ', 'info')">ลืมรหัสผ่าน?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+                        </button>
+                    </form>
+                    <div class="login-footer">
+                        <p>&copy; 2026 Senzdy. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN APP LAYOUT (Pages 2-5)                  -->
+    <!-- ============================================ -->
+    <div id="app-layout" class="app-layout" style="display:none;">
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand" onclick="navigateTo('basic-info')">
+                    <i class="fas fa-brain"></i>
+                    <span>SENZDY</span>
+                </div>
+                <button class="navbar-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="navbar-menu" id="navbarMenu">
+                    <li>
+                        <a href="#" class="nav-link active" data-page="basic-info" onclick="navigateTo('basic-info')">
+                            <i class="fas fa-user-edit"></i> ข้อมูลเบื้องต้น
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="assessment" onclick="navigateTo('assessment')">
+                            <i class="fas fa-clipboard-list"></i> แบบประเมิน
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="results" onclick="navigateTo('results')">
+                            <i class="fas fa-chart-radar"></i> ผลประเมิน
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="data-management" onclick="navigateTo('data-management')">
+                            <i class="fas fa-database"></i> เก็บข้อมูล
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-user">
+                    <div class="user-avatar" onclick="toggleUserMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="navUserName">ผู้ใช้งาน</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE CONTENT AREA -->
+        <main class="main-content">
+
+            <!-- ============================================ -->
+            <!-- PAGE 2: BASIC INFO                           -->
+            <!-- ============================================ -->
+            <div id="page-basic-info" class="page-content active">
+                <div class="page-header">
+                    <h2><i class="fas fa-user-edit"></i> ข้อมูลเบื้องต้น</h2>
+                    <p>กรุณากรอกข้อมูลส่วนตัวเพื่อเริ่มต้นการประเมิน</p>
+                </div>
+
+                <form id="basicInfoForm" class="form-card">
+                    <!-- Section 1: Personal Info -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-id-card"></i> ข้อมูลส่วนตัว
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group flex-2">
+                                <label for="fullName">ชื่อ-นามสกุล <span class="required">*</span></label>
+                                <input type="text" id="fullName" placeholder="กรอกชื่อ-นามสกุล" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="nickname">ชื่อเล่น</label>
+                                <input type="text" id="nickname" placeholder="กรอกชื่อเล่น">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="age">อายุ (ปี) <span class="required">*</span></label>
+                                <input type="number" id="age" placeholder="อายุ" min="0" max="150" required>
+                            </div>
+                            <div class="form-group flex-2">
+                                <label for="birthdate">วัน/เดือน/ปีเกิด <span class="required">*</span></label>
+                                <input type="date" id="birthdate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>เพศ <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="female" required>
+                                    <span class="radio-custom"></span>
+                                    หญิง
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="male">
+                                    <span class="radio-custom"></span>
+                                    ชาย
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="lgbtq">
+                                    <span class="radio-custom"></span>
+                                    LGBTQ+
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Status -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-users"></i> สถานะ
+                        </h3>
+                        <div class="form-group">
+                            <label>คุณคือ <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="status" value="child" required onchange="toggleChildSection()">
+                                    <span class="radio-custom"></span>
+                                    เด็ก
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="status" value="guardian" onchange="toggleChildSection()">
+                                    <span class="radio-custom"></span>
+                                    ผู้ปกครอง
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Child Info (hidden by default) -->
+                    <div class="form-section" id="childInfoSection" style="display:none;">
+                        <h3 class="section-title">
+                            <i class="fas fa-child"></i> ข้อมูลเด็ก
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group flex-2">
+                                <label for="childName">ชื่อ-นามสกุลเด็ก <span class="required">*</span></label>
+                                <input type="text" id="childName" placeholder="กรอกชื่อ-นามสกุลเด็ก">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="childNickname">ชื่อเล่นเด็ก</label>
+                                <input type="text" id="childNickname" placeholder="กรอกชื่อเล่นเด็ก">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="childBirthdate">วันเกิดเด็ก</label>
+                                <input type="date" id="childBirthdate">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>เพศเด็ก</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="childGender" value="female">
+                                        <span class="radio-custom"></span>
+                                        หญิง
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="childGender" value="male">
+                                        <span class="radio-custom"></span>
+                                        ชาย
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Contact Info -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-address-book"></i> ข้อมูลติดต่อ
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="phone">เบอร์โทรศัพท์ <span class="required">*</span></label>
+                                <input type="tel" id="phone" placeholder="0xx-xxx-xxxx" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="lineId">ID Line</label>
+                                <input type="text" id="lineId" placeholder="กรอก ID Line">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="currentProvince">จังหวัดที่อาศัยอยู่ปัจจุบัน</label>
+                                <select id="currentProvince">
+                                    <option value="">-- เลือกจังหวัด --</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="birthProvince">จังหวัดที่เกิด</label>
+                                <select id="birthProvince">
+                                    <option value="">-- เลือกจังหวัด --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> บันทึก
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="confirmDeleteInfo()">
+                            <i class="fas fa-trash-alt"></i> ลบข้อมูล
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 3: ASSESSMENT                           -->
+            <!-- ============================================ -->
+            <div id="page-assessment" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-clipboard-list"></i> แบบประเมิน Sensory Processing</h2>
+                    <p>กรุณาตอบคำถามแต่ละข้อตามพฤติกรรมที่สังเกตเห็น</p>
+                </div>
+
+                <div class="form-card">
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span id="progressCategory">หมวด: <strong>Sight (การมองเห็น)</strong></span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                        </div>
+                        <div class="progress-steps" id="progressSteps"></div>
+                    </div>
+
+                    <!-- Assessment Questions Container -->
+                    <div id="assessmentContainer">
+                        <!-- Questions will be injected by JS -->
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="assessment-nav">
+                        <button type="button" class="btn btn-outline" id="btnPrev" onclick="prevCategory()" disabled>
+                            <i class="fas fa-arrow-left"></i> ก่อนหน้า
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btnNext" onclick="nextCategory()">
+                            ถัดไป <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="btn btn-success" id="btnSubmitAssessment" onclick="submitAssessment()" style="display:none;">
+                            <i class="fas fa-check-circle"></i> ส่งแบบประเมิน
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 4: RESULTS                              -->
+            <!-- ============================================ -->
+            <div id="page-results" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-chart-line"></i> ผลการประเมิน Sensory Processing</h2>
+                    <p>สรุปผลการประเมินพัฒนาการด้าน Sensory Processing</p>
+                </div>
+
+                <div class="form-card">
+                    <!-- Radar Chart -->
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="chart-legend">
+                        <span class="legend-item">
+                            <span class="legend-dot" style="background:#4A90D9;"></span> Preferences
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-dot" style="background:#E91E8C;"></span> Arousals
+                        </span>
+                    </div>
+
+                    <!-- Results Table -->
+                    <div class="table-responsive">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>System</th>
+                                    <th>Preferences <button class="sort-btn" onclick="sortResultsTable('pref')"><i class="fas fa-sort"></i></button></th>
+                                    <th>Arousals <button class="sort-btn" onclick="sortResultsTable('arou')"><i class="fas fa-sort"></i></button></th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="exportResults()">
+                            <i class="fas fa-file-export"></i> Export PDF
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="navigateTo('assessment')">
+                            <i class="fas fa-edit"></i> แก้ไขแบบประเมิน
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 5: DATA MANAGEMENT                      -->
+            <!-- ============================================ -->
+            <div id="page-data-management" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-database"></i> จัดการข้อมูล</h2>
+                    <p>ค้นหา แก้ไข และจัดการข้อมูลผู้ใช้ทั้งหมด</p>
+                </div>
+
+                <div class="form-card">
+                    <!-- Search & Filter Bar -->
+                    <div class="data-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="ค้นหาชื่อ, ชื่อเล่น..." oninput="filterData()">
+                        </div>
+                        <div class="filter-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="filterGuardian" onchange="filterData()" checked>
+                                <span class="checkmark"></span>
+                                ผู้ปกครอง
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="filterChild" onchange="filterData()" checked>
+                                <span class="checkmark"></span>
+                                เด็ก
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th width="50">#</th>
+                                    <th>ชื่อ-นามสกุล</th>
+                                    <th>ชื่อเล่น</th>
+                                    <th>สถานะ</th>
+                                    <th>วันที่บันทึก</th>
+                                    <th width="120">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState" style="display:none;">
+                        <i class="fas fa-inbox"></i>
+                        <p>ไม่พบข้อมูล</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-container" id="paginationContainer">
+                        <div class="pagination-info" id="paginationInfo">
+                            แสดง 0-0 จาก 0 รายการ
+                        </div>
+                        <div class="pagination" id="pagination">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Senzdy - ระบบคัดกรองพัฒนาการเด็ก | Sensory Processing Assessment</p>
+        </footer>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TOAST NOTIFICATION                           -->
+    <!-- ============================================ -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ============================================ -->
+    <!-- MODAL / CONFIRM DIALOG                       -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="confirmModal">
+            <div class="modal-header">
+                <h3 id="modalTitle">ยืนยันการดำเนินการ</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">คุณแน่ใจหรือไม่?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+                <button class="btn btn-danger" id="modalConfirmBtn" onclick="closeModal()">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal-overlay" id="editModalOverlay">
+        <div class="modal modal-lg" id="editModal">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> แก้ไขข้อมูล</h3>
+                <button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label for="editFullName">ชื่อ-นามสกุล</label>
+                            <input type="text" id="editFullName" required>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="editNickname">ชื่อเล่น</label>
+                            <input type="text" id="editNickname">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="editPhone">เบอร์โทรศัพท์</label>
+                            <input type="tel" id="editPhone">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="editLineId">ID Line</label>
+                            <input type="text" id="editLineId">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>สถานะ</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="editStatus" value="child">
+                                <span class="radio-custom"></span>
+                                เด็ก
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="editStatus" value="guardian">
+                                <span class="radio-custom"></span>
+                                ผู้ปกครอง
+                            </label>
+                        </div>
+                    </div>
+                    <input type="hidden" id="editRecordId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeEditModal()">ยกเลิก</button>
+                <button class="btn btn-primary" onclick="saveEdit()"><i class="fas fa-save"></i> บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
